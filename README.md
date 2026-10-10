@@ -11,6 +11,8 @@ is disabled in the bundler configuration.
 The declaration generator currently warns about experimental TypeScript 7 API support. This warning
 does not prevent a successful build.
 
+Run `bun dev` to start Storybook at `http://localhost:9009`.
+
 ## Installation
 
 Private package, install from your internal registry or workspace:
@@ -29,6 +31,9 @@ Peer dependencies: `react` 19, `tailwindcss` 4, `@rheactor/rheactor-core`,
 `@rheactor/rheactor-font-awesome`. Heavy dependencies (`swiper`, `next` 16, `@next/third-parties`,
 `get-video-id`, `react-style-stringify`, `htmlparser2`, `domhandler`) are optional and only required
 by the entry point that uses them.
+
+`tailwind-merge` is installed as a runtime dependency to satisfy the optional peer required by
+`@rheactor/rheactor-core/tailwind`, which the components use for class merging.
 
 ## Entry points
 

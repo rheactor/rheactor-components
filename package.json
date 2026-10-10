@@ -74,7 +74,8 @@
   },
   "dependencies": {
     "@rheactor/rheactor-core": "github:rheactor/rheactor-core",
-    "@rheactor/rheactor-font-awesome": "^7.3.1"
+    "@rheactor/rheactor-font-awesome": "^7.3.1",
+    "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
     "@next/third-parties": "^16.4.0",
