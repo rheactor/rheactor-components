@@ -2,6 +2,15 @@
 
 React component library used across Rheactor projects.
 
+## Build
+
+Run `bun run build` to check types, lint, formatting, and generate the bundles in `dist`.
+Client entry points preserve their `"use client"` directives; the generic module directive warning
+is disabled in the bundler configuration.
+
+The declaration generator currently warns about experimental TypeScript 7 API support. This warning
+does not prevent a successful build.
+
 ## Installation
 
 Private package, install from your internal registry or workspace:

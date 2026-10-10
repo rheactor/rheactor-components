@@ -201,3 +201,4 @@ export declare function listenResizeObserver(element: Element | null | undefined
 //#region src/services/UrlService.d.ts
 export declare function generateQueryString(parameters: Record<string, string | undefined>): string;
 //#endregion
+export {};

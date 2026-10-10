@@ -149,3 +149,4 @@ interface Properties extends PropsWithChildren {
 }
 export declare function Slider({ duration, speed, items, gap, infinity, freeFlow, stretch, centered, className, arrowsIcon, arrowsStepMode, arrowsClassName, arrowsPlacement, arrowsPlacementFallback, pagination, paginationClassName, paginationCompressed, paginationLimit, children: baseChildren, onNavigate }: Properties): false | import("react").JSX.Element;
 //#endregion
+export {};

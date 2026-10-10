@@ -75,3 +75,4 @@ declare const sizes: {
  */
 export declare function PrintPage({ size, orientation, margin, header, footer, overflowMode, shorten, children, className }: Properties): import("react").JSX.Element;
 //#endregion
+export {};

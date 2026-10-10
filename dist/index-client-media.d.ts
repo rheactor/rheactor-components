@@ -114,3 +114,4 @@ type VideoYoutubeProperties = Omit<ComponentProps<typeof MediaVideoYoutube>, "id
 type Properties = ImageProperties | StaticImageProperties | SVGProperties | VideoLocalProperties | VideoYoutubeProperties;
 export declare function Media(properties: Properties): import("react").JSX.Element | null;
 //#endregion
+export {};

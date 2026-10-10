@@ -19,3 +19,4 @@ export declare class HTMLTransformer {
   private processChildren;
 }
 //#endregion
+export {};

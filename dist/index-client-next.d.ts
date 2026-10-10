@@ -95,3 +95,4 @@ declare global {
 }
 export declare function VLibras(): import("react").JSX.Element;
 //#endregion
+export {};

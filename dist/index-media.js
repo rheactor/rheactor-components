@@ -1,1 +1,1 @@
-import{t as e}from"./VideoService-H_bSk8Y6.js";export{e as getVideoThumbnail};
+export{t as getVideoThumbnail}from"./VideoService-H_bSk8Y6.js";

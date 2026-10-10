@@ -16,6 +16,8 @@ export default defineConfig({
     "src/index.ts",
   ],
   platform: "browser",
+  // Client entry points preserve their directives; internal modules inherit those boundaries.
+  checks: { moduleLevelDirective: false },
   deps: { neverBundle: true },
   tsconfig: "./tsconfig.build.json",
 });

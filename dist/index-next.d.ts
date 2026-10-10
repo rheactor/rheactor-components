@@ -31,3 +31,4 @@ interface Properties {
 }
 export declare function WhatsappButton({ contentClassName, title, titleClassName, phone, phonePrefix, phoneClassName, iconClassName, className }: Properties): import("react").JSX.Element;
 //#endregion
+export {};
