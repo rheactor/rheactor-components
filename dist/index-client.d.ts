@@ -1,6 +1,5 @@
-import { ComponentProps, Dispatch, JSX as JSX$1, PropsWithChildren, ReactElement, ReactNode, SetStateAction } from "react";
+import { ComponentProps, Dispatch, JSX, PropsWithChildren, ReactElement, ReactNode, SetStateAction } from "react";
 import { IconType } from "@rheactor/rheactor-font-awesome";
-//#region src/components/Analytics/Analytics/AnalyticsViewport.d.ts
 interface Properties$13 {
   /** The name of the event to send. */
   eventName: string;
@@ -8,8 +7,6 @@ interface Properties$13 {
   eventParams?: Record<string, unknown>;
 }
 export declare function AnalyticsViewport({ eventName, eventParams }: Properties$13): import("react").JSX.Element;
-//#endregion
-//#region src/services/hooks/useInViewport.d.ts
 type Threshold = number | `${number}px`;
 export declare function useInViewport(
 /**
@@ -28,8 +25,6 @@ shouldConsiderVisibleAfterLeavingViewport?: boolean): {
   readonly visible: boolean;
   readonly disconnect: () => void;
 };
-//#endregion
-//#region src/components/Animate/Animate/Animate.d.ts
 interface Properties$12 extends PropsWithChildren {
   /**
    * Effect to apply.
@@ -75,11 +70,7 @@ interface Properties$12 extends PropsWithChildren {
   onAnimate?(this: void): void;
 }
 export declare function Animate({ effect, duration, distance, easing, always, threshold, className, children, onAnimate }: Properties$12): import("react").JSX.Element;
-//#endregion
-//#region src/components/Form/Form/Form.d.ts
 export declare const Form: ({ onFocus, className, ...properties }: ComponentProps<"form">) => import("react").JSX.Element;
-//#endregion
-//#region src/components/Form/Input/Input.d.ts
 type InputCheckbox = "checkbox";
 type InputColor = "color";
 type InputDate = "date" | "datetime-local" | "month" | "time" | "week";
@@ -95,8 +86,6 @@ interface InputTextProperties extends ComponentProps<"input"> {
 }
 type Properties$11 = InputTextProperties;
 export declare function Input({ type, placeholder, className, ...properties }: Properties$11): import("react").JSX.Element;
-//#endregion
-//#region src/components/Form/Label/Label.d.ts
 interface Properties$10 extends PropsWithChildren, Pick<ComponentProps<"label">, "ref"> {
   /** The title of the label. */
   title?: ReactNode;
@@ -121,11 +110,7 @@ interface Properties$10 extends PropsWithChildren, Pick<ComponentProps<"label">,
   childrenClassName?: string;
 }
 export declare function Label({ ref, title, primaryPlaceholder, required, size, titleClassName, className, children, childrenClassName }: Properties$10): import("react").JSX.Element;
-//#endregion
-//#region src/components/Form/Textarea/Textarea.d.ts
 export declare function Textarea({ placeholder, className, ...properties }: ComponentProps<"textarea">): import("react").JSX.Element;
-//#endregion
-//#region src/components/Generic/BackTopButton/BackTopButton.d.ts
 interface Properties$9 {
   /**
    * The title of the button.
@@ -137,11 +122,7 @@ interface Properties$9 {
   className?: string;
 }
 export declare function BackTopButton({ title, className }: Properties$9): import("react").JSX.Element;
-//#endregion
-//#region src/components/Generic/Ready/Ready.d.ts
 export declare function Ready({ children }: PropsWithChildren): Iterable<ReactNode> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>> | (string | number | bigint | boolean | Iterable<ReactNode> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>> | import("react").ReactPortal | null | undefined);
-//#endregion
-//#region src/components/Generic/TextClamp/TextClamp.d.ts
 interface Properties$8 extends PropsWithChildren {
   /** Number of lines. */
   lines: number;
@@ -151,8 +132,6 @@ interface Properties$8 extends PropsWithChildren {
   children?: ReactNode;
 }
 export declare function TextClamp({ lines, children, className }: Properties$8): import("react").JSX.Element;
-//#endregion
-//#region src/components/Header/Header/Header.d.ts
 interface Properties$7 extends PropsWithChildren {
   /**
    * Defines the header positioning behavior.
@@ -181,8 +160,6 @@ interface Properties$7 extends PropsWithChildren {
   children?: ReactNode;
 }
 export declare function Header({ position, stickAfter, className, children }: Properties$7): import("react").JSX.Element;
-//#endregion
-//#region src/components/Header/HeaderNav/HeaderNav.d.ts
 interface Properties$6 extends PropsWithChildren {
   /** The class name of the nav element. */
   navClassName?: string;
@@ -214,8 +191,6 @@ interface Properties$6 extends PropsWithChildren {
   openedModalContent(this: void, closeHandler: () => void): ReactElement;
 }
 export declare function HeaderNav({ navClassName, listClassName, children, icon, iconClassName, closedIcon, closedIconClassName, openedModalContent }: Properties$6): false | import("react").JSX.Element;
-//#endregion
-//#region src/components/Pagination/Pagination/Pagination.d.ts
 interface Properties$5 {
   /** The current page. */
   current: number;
@@ -261,8 +236,6 @@ interface Properties$5 {
   onClick?(this: void, page: number): void;
 }
 export declare function Pagination({ current, total, visibleCount, spread, queryString, className, pageClassName, previousNext, firstLast, forceRender, onClick }: Properties$5): import("react").JSX.Element;
-//#endregion
-//#region src/components/Surface/Accordion/Accordion.d.ts
 interface Properties$4 extends PropsWithChildren {
   /** The class name of the accordion. */
   className?: string;
@@ -284,8 +257,6 @@ interface Properties$4 extends PropsWithChildren {
   bodyClassName?: string;
 }
 export declare function Accordion({ className, headerClassName, title, titleKind: TitleKind, titleClassName, iconClassName, opened, bodyClassName, children }: Properties$4): import("react").JSX.Element;
-//#endregion
-//#region src/services/AnimateService.d.ts
 type EasingFunction = (time: number) => number;
 declare const easings: {
   linear: (input: number) => number;
@@ -295,8 +266,6 @@ declare const easings: {
   ease: (input: number) => number;
 };
 type Easing = EasingFunction | keyof typeof easings;
-//#endregion
-//#region src/components/Surface/Counter/Counter.d.ts
 interface Properties$3 {
   /**
    * Initial value.
@@ -332,8 +301,6 @@ interface Properties$3 {
   className?: string;
 }
 export declare function Counter({ from, to, thousandSeparator, decimalSeparator, decimals, duration, easing, className }: Properties$3): import("react").JSX.Element;
-//#endregion
-//#region src/components/Surface/FlipCard/FlipCard.d.ts
 interface Properties$2 {
   /** The container class name. */
   className?: string;
@@ -360,8 +327,6 @@ interface Properties$2 {
   onFlip?(this: void, viewpoint: "back" | "front"): void;
 }
 export declare function FlipCard({ className, flipTo, axis, contentFront, contentBack, heightController, touchIconClassName, onFlip }: Properties$2): import("react").JSX.Element;
-//#endregion
-//#region src/components/Surface/Mosaic/Mosaic.d.ts
 interface Properties$1 extends PropsWithChildren {
   /**
    * The duration of mosaic items visibility in ms.
@@ -380,9 +345,7 @@ interface Properties$1 extends PropsWithChildren {
   /** The content of the mosaic. */
   children?: ReactNode;
 }
-export declare function Mosaic({ duration, shuffle, className, children }: Properties$1): JSX$1.Element;
-//#endregion
-//#region src/components/Surface/ScrollProgress/ScrollProgress.d.ts
+export declare function Mosaic({ duration, shuffle, className, children }: Properties$1): JSX.Element;
 interface Properties extends PropsWithChildren {
   /** The className of the container. */
   className?: string;
@@ -394,20 +357,11 @@ interface Properties extends PropsWithChildren {
   onCompleted?(this: void): void;
 }
 export declare function ScrollProgress({ className, progressClassName, children, onProgress, onCompleted }: Properties): false | import("react").JSX.Element;
-//#endregion
-//#region src/services/hooks/useImmediateReference.d.ts
 export declare function useImmediateReference<T>(value: T): import("react").RefObject<T>;
-//#endregion
-//#region src/services/hooks/useLocalStorage.d.ts
 export declare function useLocalStorage<T>(key: string, defaultValue?: undefined): readonly [T | undefined, Dispatch<SetStateAction<T>>];
-//#endregion
-//#region src/services/hooks/useReady.d.ts
 export declare function useReady(): boolean;
-//#endregion
-//#region src/services/PortalService.d.ts
 type Resolve<T> = (value: T) => void;
 type Resolver<T> = (resolve: Resolve<T>) => ReactElement;
 export declare function promisePortal<T>(resolver: Resolver<T>): Promise<void>;
 export declare function promiseElement(node: ReactElement): Promise<void>;
-//#endregion
 export {};

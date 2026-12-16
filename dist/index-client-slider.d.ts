@@ -1,6 +1,5 @@
-import { ComponentProps, PropsWithChildren, ReactNode } from "react";
 import { IconType } from "@rheactor/rheactor-font-awesome";
-//#region src/components/Surface/Slider/SliderArrow.d.ts
+import { ComponentProps, PropsWithChildren, ReactNode } from "react";
 type ArrowAdvance = "batch" | "sequential";
 type ArrowPlacement = "disabled" | "external" | "internal" | "overlay";
 interface Properties$1 {
@@ -13,8 +12,6 @@ interface Properties$1 {
   onClick(this: void): void;
 }
 declare function SliderArrow({ ref, icon, className, rotate, placement, isDisabled, onClick: handleClick }: Properties$1): import("react").JSX.Element;
-//#endregion
-//#region src/services/SwiperService.d.ts
 declare const allBreakpoints: {
   readonly xs: 0;
   readonly sm: 640;
@@ -25,8 +22,6 @@ declare const allBreakpoints: {
 };
 type BreakpointName = keyof typeof allBreakpoints;
 type Breakpoints = Partial<Record<BreakpointName, number>>;
-//#endregion
-//#region src/components/Surface/Slider/Slider.d.ts
 interface Properties extends PropsWithChildren {
   /**
    * Autoplay duration in milliseconds.
@@ -148,5 +143,4 @@ interface Properties extends PropsWithChildren {
   onNavigate?(this: void): void;
 }
 export declare function Slider({ duration, speed, items, gap, infinity, freeFlow, stretch, centered, className, arrowsIcon, arrowsStepMode, arrowsClassName, arrowsPlacement, arrowsPlacementFallback, pagination, paginationClassName, paginationCompressed, paginationLimit, children: baseChildren, onNavigate }: Properties): false | import("react").JSX.Element;
-//#endregion
 export {};

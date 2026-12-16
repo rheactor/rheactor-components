@@ -1,5 +1,4 @@
 import { ComponentProps } from "react";
-//#region src/components/Surface/Media/MediaImage.d.ts
 interface Properties$4 {
   /** The source of the image. */
   src: string;
@@ -20,8 +19,6 @@ interface Properties$4 {
   className?: string;
 }
 declare function MediaImage({ src: sourceBase, alt, quality, priority, spot, className }: Properties$4): import("react").JSX.Element;
-//#endregion
-//#region src/components/Surface/Media/MediaSVG.d.ts
 interface Properties$3 {
   /** The source of the image. */
   src: string;
@@ -33,8 +30,6 @@ interface Properties$3 {
   className?: string;
 }
 declare function MediaSVG({ src, alt, priority, className }: Properties$3): import("react").JSX.Element;
-//#endregion
-//#region src/components/Surface/Media/MediaVideoLocal.d.ts
 interface Properties$2 {
   /** The source of the image. */
   src: string;
@@ -54,8 +49,6 @@ interface Properties$2 {
   className?: string;
 }
 declare function MediaVideoLocal({ src, posterSrc, background, protect, className }: Properties$2): import("react").JSX.Element;
-//#endregion
-//#region src/components/Surface/Media/MediaVideoYoutube.d.ts
 interface Properties$1 {
   /** The source of the video. */
   id: string;
@@ -87,13 +80,9 @@ interface Properties$1 {
   onPlay?(this: void, id: string): void;
 }
 declare function MediaVideoYoutube({ id, title, className, iframeClassName, thumbnailClassName, overlayClassName, playClassName, playPosition, playOpacity, onPlay }: Properties$1): import("react").JSX.Element;
-//#endregion
-//#region src/supports/MediaSupport.d.ts
 declare const imageAllowedExtensions: readonly ["jpg", "jpeg", "png", "webp", "gif"];
 declare const svgAllowedExtensions: readonly ["svg"];
 declare const videoLocalAllowedExtensions: readonly ["mp4", "webm"];
-//#endregion
-//#region src/components/Surface/Media/Media.d.ts
 type ImageProperties = Omit<ComponentProps<typeof MediaImage>, "src"> & {
   src: `${string}.${(typeof imageAllowedExtensions)[number]}` | (string & {});
 };
@@ -113,5 +102,4 @@ type VideoYoutubeProperties = Omit<ComponentProps<typeof MediaVideoYoutube>, "id
 };
 type Properties = ImageProperties | StaticImageProperties | SVGProperties | VideoLocalProperties | VideoYoutubeProperties;
 export declare function Media(properties: Properties): import("react").JSX.Element | null;
-//#endregion
 export {};

@@ -1,5 +1,4 @@
 import { CSSProperties, ReactNode } from "react";
-//#region src/components/Print/PrintPage/PrintPage.d.ts
 interface Properties {
   /**
    * Controls the page size.
@@ -74,5 +73,4 @@ declare const sizes: {
  * It also provides an overflow warning if the content exceeds the page's size.
  */
 export declare function PrintPage({ size, orientation, margin, header, footer, overflowMode, shorten, children, className }: Properties): import("react").JSX.Element;
-//#endregion
 export {};

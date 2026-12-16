@@ -1,6 +1,5 @@
 import { ComponentProps, PropsWithChildren } from "react";
 import { IconType } from "@rheactor/rheactor-font-awesome";
-//#region src/components/Generic/BackButton/BackButton.d.ts
 interface Properties$2 {
   /**
    * The title of the button.
@@ -14,8 +13,6 @@ interface Properties$2 {
   className?: string;
 }
 export declare function BackButton({ title, fallbackRoute, className }: Properties$2): import("react").JSX.Element;
-//#endregion
-//#region src/components/Generic/Resource/Resource.d.ts
 interface Properties$1 extends Omit<ComponentProps<"div">, "id"> {
   /**
    * The type of the resource.
@@ -27,11 +24,7 @@ interface Properties$1 extends Omit<ComponentProps<"div">, "id"> {
   id: number;
 }
 export declare function Resource({ type, id, className, children, ...properties }: Properties$1): import("react").JSX.Element;
-//#endregion
-//#region src/components/Generic/Resource/ResourceProvider.d.ts
 export declare function ResourceProvider({ children }: PropsWithChildren): import("react").JSX.Element;
-//#endregion
-//#region src/components/Generic/Share/ShareNetwork.d.ts
 interface ShareNetworkUrlProperties {
   title: string;
   url: string;
@@ -43,16 +36,14 @@ declare class ShareNetwork {
   readonly url: "native" | (({ title, url }: ShareNetworkUrlProperties) => string);
   constructor(name: string, icon: IconType, className: string, url: "native" | (({ title, url }: ShareNetworkUrlProperties) => string));
 }
-declare const networks$1: {
+declare const networks: {
   x: ShareNetwork;
   facebook: ShareNetwork;
   linkedin: ShareNetwork;
   whatsapp: ShareNetwork;
   native: ShareNetwork;
 };
-type ShareNetworkName = keyof typeof networks$1;
-//#endregion
-//#region src/components/Generic/Share/Share.d.ts
+type ShareNetworkName = keyof typeof networks;
 interface Properties {
   /**
    * Determines the text of the share header title.
@@ -86,13 +77,10 @@ interface Properties {
   onShare?(this: void, network: string, documentUrl: string, documentTitle: string): void;
 }
 export declare function Share({ text, title, url, networks, networkClassName, className, onShare }: Properties): import("react").JSX.Element;
-//#endregion
-//#region src/components/Surface/VLibras/VLibras.d.ts
 declare global {
   var VLibras: {
     Widget: new () => void;
   };
 }
 export declare function VLibras(): import("react").JSX.Element;
-//#endregion
 export {};

@@ -1,5 +1,4 @@
 import { ComponentProps, ElementType, ReactNode } from "react";
-//#region src/services/classes/HTMLTransformer.d.ts
 type TextReplacerCallback = (text: string) => ReactNode;
 type TagReplacerCallback<T extends ElementType> = (properties: ComponentProps<T> & Record<string, unknown>) => ReactNode;
 export declare class HTMLTransformer {
@@ -18,5 +17,4 @@ export declare class HTMLTransformer {
   private processChild;
   private processChildren;
 }
-//#endregion
 export {};
