@@ -212,7 +212,7 @@ export function Slider({
   const arrowReference = useRef<HTMLDivElement>(null);
 
   const [index, setIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(isFade ? 1 : Number.MAX_SAFE_INTEGER);
+  const [visibleCount, setVisibleCount] = useState(Number.MAX_SAFE_INTEGER);
 
   // oxlint-disable-next-line react/no-react-children
   const children = useMemo(() => Children.toArray(baseChildren).filter(Boolean), [baseChildren]);
@@ -300,11 +300,11 @@ export function Slider({
   }, []);
 
   useEffect(() => {
-    if (!isFade || !swiper || swiper.destroyed || typeof ResizeObserver === "undefined") {
+    if (!swiper || swiper.destroyed || typeof ResizeObserver === "undefined") {
       return;
     }
 
-    // Swiper defers resize handling by one frame. Refresh fade offsets before paint,
+    // Swiper defers resize handling by one frame. Refresh slide offsets before paint,
     // including when a hidden slider returns at its previous width.
     let lastWidth = 0;
 
@@ -329,7 +329,7 @@ export function Slider({
     observer.observe(swiper.el);
 
     return () => observer.disconnect();
-  }, [isFade, swiper]);
+  }, [swiper]);
 
   useEffect(
     () =>
@@ -367,7 +367,8 @@ export function Slider({
             }}
             effect={effect}
             fadeEffect={fadeEffectOptions}
-            loop={infinity && isOverflow}
+            loop={infinity && children.length > 1}
+            watchOverflow
             autoplay={autoplayOptions}
             breakpoints={breakpoints}
             modules={modules}
