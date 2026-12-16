@@ -212,7 +212,7 @@ export function Slider({
   const arrowReference = useRef<HTMLDivElement>(null);
 
   const [index, setIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(Number.MAX_SAFE_INTEGER);
+  const [visibleCount, setVisibleCount] = useState(isFade ? 1 : Number.MAX_SAFE_INTEGER);
 
   // oxlint-disable-next-line react/no-react-children
   const children = useMemo(() => Children.toArray(baseChildren).filter(Boolean), [baseChildren]);
@@ -299,6 +299,38 @@ export function Slider({
     }
   }, []);
 
+  useEffect(() => {
+    if (!isFade || !swiper || swiper.destroyed || typeof ResizeObserver === "undefined") {
+      return;
+    }
+
+    // Swiper defers resize handling by one frame. Refresh fade offsets before paint,
+    // including when a hidden slider returns at its previous width.
+    let lastWidth = 0;
+
+    const observer = new ResizeObserver(() => {
+      if (swiper.destroyed) {
+        return;
+      }
+
+      const width = swiper.el.clientWidth;
+
+      if (width === lastWidth) {
+        return;
+      }
+
+      lastWidth = width;
+
+      if (width > 0) {
+        swiper.update();
+      }
+    });
+
+    observer.observe(swiper.el);
+
+    return () => observer.disconnect();
+  }, [isFade, swiper]);
+
   useEffect(
     () =>
       isReady
@@ -356,7 +388,9 @@ export function Slider({
             onResize={(swiperInstance) => {
               handleResize(swiperInstance.params.slidesPerView);
               queueMicrotask(() => {
-                swiperInstance.update();
+                if (!swiperInstance.destroyed && swiperInstance.el.clientWidth > 0) {
+                  swiperInstance.update();
+                }
               });
             }}
             className={twMerge("flex-1", !swiper && "hidden")}
