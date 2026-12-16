@@ -1204,6 +1204,8 @@ import { Slider } from "@rentalhost/rheactor-components/Slider";
 type Breakpoints = Partial<Record<"xs" | "sm" | "md" | "lg" | "xl" | "2xl", number>>;
 
 interface SliderProperties extends PropsWithChildren {
+  effect?: "slide" | "fade"; // Defaults to "slide".
+  fadeMode?: "default" | "cross-fade" | "out-in"; // Defaults to "cross-fade". Used when effect is "fade".
   duration?: number; // Autoplay delay, Defaults to 5000. 0 disables autoplay.
   speed?: number; // Defaults to 300.
   items?: Breakpoints | number; // Defaults to 1.
@@ -1229,7 +1231,9 @@ interface SliderProperties extends PropsWithChildren {
 Renders a Swiper-based carousel with autoplay, keyboard navigation, arrows, and pagination reusing
 the `Pagination` component. `items`/`gap` support per-breakpoint values. Arrows fall back when there
 is no window space for an `external` placement; pagination can be compressed to one entry per
-visible page.
+visible page. Set `effect="fade"` for a fade transition; it shows one item at a time and ignores
+`items`, `gap`, `stretch`, `centered`, and `freeFlow`. `fadeMode` selects `default`, `cross-fade`,
+or `out-in`.
 
 Use for banners, product carousels, or any slide collection.
 
@@ -1238,6 +1242,13 @@ Use for banners, product carousels, or any slide collection.
   <Card title="One" />
   <Card title="Two" />
   <Card title="Three" />
+</Slider>
+```
+
+```tsx
+<Slider effect="fade" fadeMode="cross-fade">
+  <Banner image="/one.png" />
+  <Banner image="/two.png" />
 </Slider>
 ```
 

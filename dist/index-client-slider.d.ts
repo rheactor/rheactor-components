@@ -22,7 +22,22 @@ declare const allBreakpoints: {
 };
 type BreakpointName = keyof typeof allBreakpoints;
 type Breakpoints = Partial<Record<BreakpointName, number>>;
+type SliderEffect = "slide" | "fade";
+type FadeMode = "default" | "cross-fade" | "out-in";
 interface Properties extends PropsWithChildren {
+  /**
+   * Transition effect between slides. `fade` displays one item at a time and ignores `items`,
+   * `gap`, `stretch`, `centered`, and `freeFlow`.
+   *
+   * Defaults to `slide`.
+   */
+  effect?: SliderEffect;
+  /**
+   * Fade transition mode when `effect` is `fade`.
+   *
+   * Defaults to `cross-fade`.
+   */
+  fadeMode?: FadeMode;
   /**
    * Autoplay duration in milliseconds.
    *
@@ -142,5 +157,5 @@ interface Properties extends PropsWithChildren {
   /** Callback fired when the slider navigates to a new slide. */
   onNavigate?(this: void): void;
 }
-export declare function Slider({ duration, speed, items, gap, infinity, freeFlow, stretch, centered, className, arrowsIcon, arrowsStepMode, arrowsClassName, arrowsPlacement, arrowsPlacementFallback, pagination, paginationClassName, paginationCompressed, paginationLimit, children: baseChildren, onNavigate }: Properties): false | import("react").JSX.Element;
+export declare function Slider({ effect, fadeMode, duration, speed, items, gap, infinity, freeFlow, stretch, centered, className, arrowsIcon, arrowsStepMode, arrowsClassName, arrowsPlacement, arrowsPlacementFallback, pagination, paginationClassName, paginationCompressed, paginationLimit, children: baseChildren, onNavigate }: Properties): false | import("react").JSX.Element;
 export {};

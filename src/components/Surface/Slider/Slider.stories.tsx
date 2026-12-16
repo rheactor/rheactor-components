@@ -62,6 +62,31 @@ export const FlipCardsExampleTwo: StoryObj<typeof Slider> = {
   },
 };
 
+export const FadeExample: StoryObj<typeof Slider> = {
+  args: {
+    children: cards.slice(0, 6),
+    effect: "fade",
+    duration: 2000,
+  },
+};
+
+export const FadeOutInExample: StoryObj<typeof Slider> = {
+  args: {
+    children: cards.slice(0, 6),
+    effect: "fade",
+    fadeMode: "out-in",
+    duration: 2000,
+  },
+};
+
+export const FadeInfinityOffExample: StoryObj<typeof Slider> = {
+  args: {
+    children: cards.slice(0, 6),
+    effect: "fade",
+    infinity: false,
+  },
+};
+
 export const DurationExample: StoryObj<typeof Slider> = {
   args: {
     children: cards,

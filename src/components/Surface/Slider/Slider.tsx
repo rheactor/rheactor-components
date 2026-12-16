@@ -5,7 +5,7 @@ import type { IconType } from "@rheactor/rheactor-font-awesome";
 import { faAngleLeft } from "@rheactor/rheactor-font-awesome/classic-regular";
 import { Children, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentProps, PropsWithChildren, ReactNode } from "react";
-import { Autoplay, FreeMode, Keyboard } from "swiper/modules";
+import { Autoplay, EffectFade, FreeMode, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { SwiperClass } from "swiper/react";
 
@@ -17,11 +17,30 @@ import { useReady } from "#/services/hooks/useReady";
 import type { Breakpoints } from "#/services/SwiperService";
 import { normalizeBreakpoints } from "#/services/SwiperService";
 
+type SliderEffect = "slide" | "fade";
+
+type FadeMode = "default" | "cross-fade" | "out-in";
+
 const emptyChildren: ReactNode[] = [];
 
 const keyboardOptions = { enabled: true, onlyInViewport: true };
 
 interface Properties extends PropsWithChildren {
+  /**
+   * Transition effect between slides. `fade` displays one item at a time and ignores `items`,
+   * `gap`, `stretch`, `centered`, and `freeFlow`.
+   *
+   * Defaults to `slide`.
+   */
+  effect?: SliderEffect;
+
+  /**
+   * Fade transition mode when `effect` is `fade`.
+   *
+   * Defaults to `cross-fade`.
+   */
+  fadeMode?: FadeMode;
+
   /**
    * Autoplay duration in milliseconds.
    *
@@ -162,6 +181,8 @@ interface Properties extends PropsWithChildren {
 }
 
 export function Slider({
+  effect = "slide",
+  fadeMode = "cross-fade",
   duration = 5000,
   speed = 300,
   items = 1,
@@ -185,6 +206,8 @@ export function Slider({
 }: Properties) {
   const isReady = useReady();
 
+  const isFade = effect === "fade";
+
   const containerReference = useRef<HTMLDivElement>(null);
   const arrowReference = useRef<HTMLDivElement>(null);
 
@@ -195,8 +218,14 @@ export function Slider({
   const children = useMemo(() => Children.toArray(baseChildren).filter(Boolean), [baseChildren]);
 
   const breakpoints = useMemo(
-    () => normalizeBreakpoints(children.length, items, gap, stretch),
-    [children.length, gap, items, stretch],
+    () =>
+      normalizeBreakpoints(
+        children.length,
+        isFade ? 1 : items,
+        isFade ? 0 : gap,
+        isFade ? false : stretch,
+      ),
+    [children.length, gap, isFade, items, stretch],
   );
 
   const [swiper, setSwiper] = useState<SwiperClass>();
@@ -210,9 +239,25 @@ export function Slider({
     [duration],
   );
 
-  const modules = useMemo(() => [Autoplay, Keyboard, ...(freeFlow ? [FreeMode] : [])], [freeFlow]);
+  const modules = useMemo(
+    () => [
+      Autoplay,
+      Keyboard,
+      ...(isFade ? [EffectFade] : []),
+      ...(freeFlow && !isFade ? [FreeMode] : []),
+    ],
+    [freeFlow, isFade],
+  );
 
-  const freeModeOptions = useMemo(() => ({ enabled: freeFlow, sticky: true }), [freeFlow]);
+  const freeModeOptions = useMemo(
+    () => ({ enabled: freeFlow && !isFade, sticky: true }),
+    [freeFlow, isFade],
+  );
+
+  const fadeEffectOptions = useMemo(
+    () => (isFade ? { mode: fadeMode } : undefined),
+    [fadeMode, isFade],
+  );
 
   const arrowPlacementFinal = useMemo(
     () =>
@@ -288,11 +333,13 @@ export function Slider({
             onSwiper={(swiperInstance) => {
               setSwiper(swiperInstance);
             }}
+            effect={effect}
+            fadeEffect={fadeEffectOptions}
             loop={infinity && isOverflow}
             autoplay={autoplayOptions}
             breakpoints={breakpoints}
             modules={modules}
-            centerInsufficientSlides={centered}
+            centerInsufficientSlides={centered && !isFade}
             freeMode={freeModeOptions}
             keyboard={keyboardOptions}
             loopAddBlankSlides={false}
